@@ -12,12 +12,12 @@ export async function POST(request: Request) {
   const parsed = schema.safeParse(body);
 
   if (!parsed.success) {
-    return NextResponse.json({ error: "Некорректные данные" }, { status: 400 });
+    return NextResponse.json({ error: "РќРµРєРѕСЂСЂРµРєС‚РЅС‹Рµ РґР°РЅРЅС‹Рµ" }, { status: 400 });
   }
 
   const auth = await authenticateByEmailPassword(parsed.data.email, parsed.data.password);
   if (!auth) {
-    return NextResponse.json({ error: "Неверный логин или пароль" }, { status: 401 });
+    return NextResponse.json({ error: "РќРµРІРµСЂРЅС‹Р№ Р»РѕРіРёРЅ РёР»Рё РїР°СЂРѕР»СЊ" }, { status: 401 });
   }
 
   const response = NextResponse.json({ ok: true });

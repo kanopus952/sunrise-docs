@@ -91,13 +91,13 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
       });
 
       if (!response.ok) {
-        toast.error("Не удалось построить предпросмотр");
+        toast.error("РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕСЃС‚СЂРѕРёС‚СЊ РїСЂРµРґРїСЂРѕСЃРјРѕС‚СЂ");
         return;
       }
 
       const result = (await response.json()) as { renderedHtml: string };
       setPreviewHtml(result.renderedHtml);
-      toast.success("Предпросмотр обновлен");
+      toast.success("РџСЂРµРґРїСЂРѕСЃРјРѕС‚СЂ РѕР±РЅРѕРІР»РµРЅ");
     } finally {
       setLoadingPreview(false);
     }
@@ -126,13 +126,13 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
       });
 
       if (!response.ok) {
-        const payload = await response.json().catch(() => ({ error: "Ошибка сохранения" }));
-        toast.error(payload.error ?? "Ошибка сохранения");
+        const payload = await response.json().catch(() => ({ error: "РћС€РёР±РєР° СЃРѕС…СЂР°РЅРµРЅРёСЏ" }));
+        toast.error(payload.error ?? "РћС€РёР±РєР° СЃРѕС…СЂР°РЅРµРЅРёСЏ");
         return;
       }
 
       const result = (await response.json()) as { pageId: number };
-      toast.success("Сохранено");
+      toast.success("РЎРѕС…СЂР°РЅРµРЅРѕ");
 
       if (mode === "create") {
         router.push(`/admin/pages/${result.pageId}`);
@@ -147,7 +147,7 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
   async function onPublish() {
     const pageId = getValues("id");
     if (!pageId) {
-      toast.error("Сначала сохраните страницу");
+      toast.error("РЎРЅР°С‡Р°Р»Р° СЃРѕС…СЂР°РЅРёС‚Рµ СЃС‚СЂР°РЅРёС†Сѓ");
       return;
     }
 
@@ -158,11 +158,11 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
     });
 
     if (!response.ok) {
-      toast.error("Публикация не выполнена");
+      toast.error("РџСѓР±Р»РёРєР°С†РёСЏ РЅРµ РІС‹РїРѕР»РЅРµРЅР°");
       return;
     }
 
-    toast.success("Опубликовано");
+    toast.success("РћРїСѓР±Р»РёРєРѕРІР°РЅРѕ");
     router.refresh();
   }
 
@@ -172,7 +172,7 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
       return;
     }
 
-    if (!confirm("Удалить страницу? Действие необратимо.")) {
+    if (!confirm("РЈРґР°Р»РёС‚СЊ СЃС‚СЂР°РЅРёС†Сѓ? Р”РµР№СЃС‚РІРёРµ РЅРµРѕР±СЂР°С‚РёРјРѕ.")) {
       return;
     }
 
@@ -181,11 +181,11 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
     });
 
     if (!response.ok) {
-      toast.error("Удаление не выполнено");
+      toast.error("РЈРґР°Р»РµРЅРёРµ РЅРµ РІС‹РїРѕР»РЅРµРЅРѕ");
       return;
     }
 
-    toast.success("Страница удалена");
+    toast.success("РЎС‚СЂР°РЅРёС†Р° СѓРґР°Р»РµРЅР°");
     router.push("/admin/pages");
     router.refresh();
   }
@@ -194,12 +194,12 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
     const cmd = getValues("slashCommand").trim().toLowerCase();
     const format = slashMap[cmd];
     if (!format) {
-      toast.error("Доступно: /html, /html-css, /markdown, /mediawiki");
+      toast.error("Р”РѕСЃС‚СѓРїРЅРѕ: /html, /html-css, /markdown, /mediawiki");
       return;
     }
 
     setValue("format", format);
-    toast.success(`Формат переключен на ${format}`);
+    toast.success(`Р¤РѕСЂРјР°С‚ РїРµСЂРµРєР»СЋС‡РµРЅ РЅР° ${format}`);
   }
 
   return (
@@ -209,18 +209,18 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
           <label className="field">
             <span>Path</span>
             <input
-              {...register("path", { required: "Path обязателен" })}
+              {...register("path", { required: "Path РѕР±СЏР·Р°С‚РµР»РµРЅ" })}
               placeholder="/development/start-here"
             />
             {errors.path && <span className="text-xs text-red-300">{errors.path.message}</span>}
           </label>
 
           <label className="field">
-            <span>Язык</span>
+            <span>РЇР·С‹Рє</span>
             <select {...register("locale", { required: true })}>
-              <option value="ru">Русский</option>
+              <option value="ru">Р СѓСЃСЃРєРёР№</option>
               <option value="en">English</option>
-              <option value="uk">Українська</option>
+              <option value="uk">РЈРєСЂР°С—РЅСЃСЊРєР°</option>
               <option value="de">Deutsch</option>
               <option value="fr">Francais</option>
             </select>
@@ -229,12 +229,12 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
 
         <div className="grid gap-4 md:grid-cols-2">
           <label className="field">
-            <span>Заголовок</span>
-            <input {...register("title", { required: "Заголовок обязателен" })} />
+            <span>Р—Р°РіРѕР»РѕРІРѕРє</span>
+            <input {...register("title", { required: "Р—Р°РіРѕР»РѕРІРѕРє РѕР±СЏР·Р°С‚РµР»РµРЅ" })} />
           </label>
 
           <label className="field">
-            <span>Формат контента</span>
+            <span>Р¤РѕСЂРјР°С‚ РєРѕРЅС‚РµРЅС‚Р°</span>
             <select {...register("format")}> 
               <option value="html">HTML</option>
               <option value="html_css">CSS-styled HTML</option>
@@ -265,31 +265,31 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
         </label>
 
         <div className="field">
-          <span>Slash выбор формата</span>
+          <span>Slash РІС‹Р±РѕСЂ С„РѕСЂРјР°С‚Р°</span>
           <div className="flex flex-wrap gap-2">
             <input {...register("slashCommand")} className="min-w-56 flex-1" />
             <button type="button" className="btn" onClick={applySlash}>
-              Применить
+              РџСЂРёРјРµРЅРёС‚СЊ
             </button>
           </div>
         </div>
 
         <label className="field">
-          <span>Контент</span>
-          <textarea {...register("sourceRaw", { required: "Контент обязателен" })} />
+          <span>РљРѕРЅС‚РµРЅС‚</span>
+          <textarea {...register("sourceRaw", { required: "РљРѕРЅС‚РµРЅС‚ РѕР±СЏР·Р°С‚РµР»РµРЅ" })} />
         </label>
 
         <label className="field">
-          <span>Комментарий к ревизии</span>
-          <input {...register("comment")} placeholder="Например: исправлен broken link" />
+          <span>РљРѕРјРјРµРЅС‚Р°СЂРёР№ Рє СЂРµРІРёР·РёРё</span>
+          <input {...register("comment")} placeholder="РќР°РїСЂРёРјРµСЂ: РёСЃРїСЂР°РІР»РµРЅ broken link" />
         </label>
 
         <div className="flex flex-wrap gap-2">
           <button type="submit" className="btn btn-primary" disabled={saving}>
-            {saving ? "Сохранение..." : "Сохранить"}
+            {saving ? "РЎРѕС…СЂР°РЅРµРЅРёРµ..." : "РЎРѕС…СЂР°РЅРёС‚СЊ"}
           </button>
           <button type="button" className="btn" onClick={() => void onPreview()} disabled={loadingPreview}>
-            {loadingPreview ? "Предпросмотр..." : "Предпросмотр"}
+            {loadingPreview ? "РџСЂРµРґРїСЂРѕСЃРјРѕС‚СЂ..." : "РџСЂРµРґРїСЂРѕСЃРјРѕС‚СЂ"}
           </button>
           {mode === "edit" && (
             <button type="button" className="btn" onClick={() => void onPublish()}>
@@ -298,7 +298,7 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
           )}
           {mode === "edit" && (
             <button type="button" className="btn btn-danger" onClick={() => void onDelete()}>
-              Удалить
+              РЈРґР°Р»РёС‚СЊ
             </button>
           )}
         </div>
@@ -313,7 +313,7 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
 
       {mode === "edit" && revisions.length > 0 && (
         <section className="docs-card p-4">
-          <h3 className="mb-2 text-base font-semibold">История изменений</h3>
+          <h3 className="mb-2 text-base font-semibold">РСЃС‚РѕСЂРёСЏ РёР·РјРµРЅРµРЅРёР№</h3>
           <div className="space-y-2">
             {revisions.map((revision) => (
               <div key={revision.id} className="rounded-lg border border-slate-700 p-3 text-sm">
@@ -324,7 +324,7 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
                   <span>{new Date(revision.editedAt).toLocaleString("ru-RU")}</span>
                 </div>
                 <div className="mt-1 text-xs text-slate-400">
-                  Автор: {revision.editorName ?? "unknown"}
+                  РђРІС‚РѕСЂ: {revision.editorName ?? "unknown"}
                   {revision.comment ? ` | ${revision.comment}` : ""}
                 </div>
               </div>
@@ -334,15 +334,15 @@ export function AdminPageEditor({ mode, data, revisions = [] }: Props) {
       )}
 
       <section className="docs-card p-4">
-        <h3 className="mb-1 text-sm font-semibold">Подсказка</h3>
+        <h3 className="mb-1 text-sm font-semibold">РџРѕРґСЃРєР°Р·РєР°</h3>
         <p className="text-sm text-slate-300">
-          Используйте <code>/html</code>, <code>/html-css</code>, <code>/markdown</code>, <code>/mediawiki</code> в
-          slash-поле для быстрого переключения формата.
+          РСЃРїРѕР»СЊР·СѓР№С‚Рµ <code>/html</code>, <code>/html-css</code>, <code>/markdown</code>, <code>/mediawiki</code> РІ
+          slash-РїРѕР»Рµ РґР»СЏ Р±С‹СЃС‚СЂРѕРіРѕ РїРµСЂРµРєР»СЋС‡РµРЅРёСЏ С„РѕСЂРјР°С‚Р°.
         </p>
       </section>
 
       <section className="docs-card p-4">
-        <h3 className="mb-1 text-sm font-semibold">Текущий формат</h3>
+        <h3 className="mb-1 text-sm font-semibold">РўРµРєСѓС‰РёР№ С„РѕСЂРјР°С‚</h3>
         <p className="text-sm text-slate-300">{watch("format")}</p>
       </section>
     </div>

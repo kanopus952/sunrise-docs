@@ -23,12 +23,12 @@ export function LoginForm() {
       });
 
       if (!response.ok) {
-        const payload = await response.json().catch(() => ({ error: "Ошибка авторизации" }));
-        toast.error(payload.error ?? "Ошибка авторизации");
+        const payload = await response.json().catch(() => ({ error: "РћС€РёР±РєР° Р°РІС‚РѕСЂРёР·Р°С†РёРё" }));
+        toast.error(payload.error ?? "РћС€РёР±РєР° Р°РІС‚РѕСЂРёР·Р°С†РёРё");
         return;
       }
 
-      toast.success("Вход выполнен");
+      toast.success("Р’С…РѕРґ РІС‹РїРѕР»РЅРµРЅ");
       router.push(params.get("next") ?? "/admin");
       router.refresh();
     } finally {
@@ -48,7 +48,7 @@ export function LoginForm() {
         <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
       </label>
       <button className="btn btn-primary w-full" type="submit" disabled={loading}>
-        {loading ? "Вход..." : "Войти"}
+        {loading ? "Р’С…РѕРґ..." : "Р’РѕР№С‚Рё"}
       </button>
     </form>
   );

@@ -75,9 +75,9 @@ export async function resolvePage({ host, path, locale = "ru" }: ResolvePageInpu
     };
   }
 
-  let localeEntity = page.locales[0] ?? null;
-  if (!localeEntity) {
-    localeEntity = await prisma.pageLocale.findFirst({
+  const localeEntity =
+    page.locales[0] ??
+    (await prisma.pageLocale.findFirst({
       where: { pageId: page.id },
       include: {
         currentRevision: true,
@@ -87,8 +87,7 @@ export async function resolvePage({ host, path, locale = "ru" }: ResolvePageInpu
           take: 1
         }
       }
-    });
-  }
+    }));
 
   const revision =
     localeEntity?.currentRevision ??

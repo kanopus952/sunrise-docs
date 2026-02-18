@@ -46,17 +46,17 @@ export function SearchBox() {
         <input
           value={query}
           onChange={(event) => void runSearch(event.target.value)}
-          placeholder="Поиск по документации"
+          placeholder="РџРѕРёСЃРє РїРѕ РґРѕРєСѓРјРµРЅС‚Р°С†РёРё"
           className="w-full bg-transparent text-sm text-white outline-none"
         />
       </div>
 
       {query && (
         <div className="search-results absolute left-0 right-0 z-20 mt-2 max-h-72 overflow-auto rounded-xl border border-slate-700 bg-slate-950/95 p-2 shadow-2xl">
-          {loading && <p className="p-2 text-xs text-slate-400">Идет поиск...</p>}
+          {loading && <p className="p-2 text-xs text-slate-400">РРґРµС‚ РїРѕРёСЃРє...</p>}
 
           {!loading && results.length === 0 && (
-            <p className="p-2 text-xs text-slate-400">Совпадений не найдено.</p>
+            <p className="p-2 text-xs text-slate-400">РЎРѕРІРїР°РґРµРЅРёР№ РЅРµ РЅР°Р№РґРµРЅРѕ.</p>
           )}
 
           {results.map((result) => (

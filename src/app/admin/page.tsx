@@ -32,9 +32,9 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="docs-card p-4">
-        <p className="text-sm text-slate-300">1к1 baseline: после миграции создайте backup commit и тег.</p>
+        <p className="text-sm text-slate-300">1Рє1 baseline: РїРѕСЃР»Рµ РјРёРіСЂР°С†РёРё СЃРѕР·РґР°Р№С‚Рµ backup commit Рё С‚РµРі.</p>
         <Link href="/admin/pages" className="mt-3 inline-flex rounded-lg border border-amber-200/35 px-3 py-2 text-sm">
-          Перейти к страницам
+          РџРµСЂРµР№С‚Рё Рє СЃС‚СЂР°РЅРёС†Р°Рј
         </Link>
       </div>
     </section>

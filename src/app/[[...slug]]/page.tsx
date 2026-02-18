@@ -133,7 +133,7 @@ export default async function CatchAllPage({ params }: Props) {
           <header className="border-b border-slate-700/80 px-5 py-4">
             <h1 className="font-title text-2xl text-amber-200">{resolved.locale.title}</h1>
             <p className="mt-2 text-xs text-slate-400">
-              {resolved.page.path} · обновлено {new Date(resolved.revision.editedAt).toLocaleString("ru-RU")}
+              {resolved.page.path} В· РѕР±РЅРѕРІР»РµРЅРѕ {new Date(resolved.revision.editedAt).toLocaleString("ru-RU")}
             </p>
           </header>
           <div className="docs-content" dangerouslySetInnerHTML={{ __html: resolved.revision.renderedHtml }} />

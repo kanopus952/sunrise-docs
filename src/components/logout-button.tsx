@@ -20,7 +20,7 @@ export function LogoutButton() {
 
   return (
     <button type="button" className="btn" onClick={() => void handleLogout()} disabled={loading}>
-      {loading ? "Выход..." : "Выйти"}
+      {loading ? "Р’С‹С…РѕРґ..." : "Р’С‹Р№С‚Рё"}
     </button>
   );
 }
