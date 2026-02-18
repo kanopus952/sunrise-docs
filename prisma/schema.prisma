@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum ContentFormat {
+  html
+  html_css
+  markdown
+  mediawiki
+}
+
+enum RevisionStatus {
+  draft
+  published
+}
+
+enum RoleName {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model Site {
+  id          Int      @id @default(autoincrement())
+  host        String   @unique
+  basePath    String   @default("/")
+  isCanonical Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  pages     Page[]
+  redirects Redirect[]
+}
+
+model Page {
+  id          Int      @id @default(autoincrement())
+  siteId      Int
+  path        String
+  isLegacy404 Boolean  @default(false)
+  parentId    Int?
+  menuOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  site     Site       @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  parent   Page?      @relation("PageTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Page[]     @relation("PageTree")
+  locales  PageLocale[]
+
+  @@unique([siteId, path])
+  @@index([siteId, path])
+}
+
+model PageLocale {
+  id                Int       @id @default(autoincrement())
+  pageId            Int
+  locale            String
+  title             String
+  slug              String
+  seoTitle          String?
+  seoDescription    String?
+  ogImage           String?
+  menuJson          Json?
+  tocJson           Json?
+  currentRevisionId Int?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  page            Page          @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  currentRevision PageRevision? @relation("CurrentRevision", fields: [currentRevisionId], references: [id], onDelete: SetNull)
+  revisions       PageRevision[] @relation("LocaleRevisions")
+
+  @@unique([pageId, locale])
+  @@index([locale])
+}
+
+model PageRevision {
+  id           Int           @id @default(autoincrement())
+  pageLocaleId Int
+  format       ContentFormat
+  sourceRaw    String
+  renderedHtml String
+  renderedText String
+  status       RevisionStatus @default(draft)
+  comment      String?
+  editedById   Int?
+  editedAt     DateTime      @default(now())
+  createdAt    DateTime      @default(now())
+
+  pageLocale PageLocale   @relation("LocaleRevisions", fields: [pageLocaleId], references: [id], onDelete: Cascade)
+  editedBy   User?        @relation(fields: [editedById], references: [id], onDelete: SetNull)
+  currentFor PageLocale[] @relation("CurrentRevision")
+
+  @@index([pageLocaleId, status])
+}
+
+model Redirect {
+  id          Int      @id @default(autoincrement())
+  siteId      Int
+  fromPath    String
+  toPath      String
+  code        Int      @default(301)
+  active      Boolean  @default(true)
+  createdById Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  site      Site  @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  createdBy User? @relation("RedirectCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@unique([siteId, fromPath])
+}
+
+model User {
+  id              Int      @id @default(autoincrement())
+  email           String   @unique
+  name            String
+  passwordHash    String
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  roles            UserRole[]
+  revisions        PageRevision[]
+  auditLogs        AuditLog[]
+  redirectsCreated Redirect[]     @relation("RedirectCreator")
+}
+
+model UserRole {
+  userId Int
+  role   RoleName
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@index([role])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  actorId    Int?
+  action     String
+  entityType String
+  entityId   String
+  payload    Json?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+}

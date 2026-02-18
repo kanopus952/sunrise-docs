@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080b12;
+  --card: #0f1419;
+  --muted: #94a3b8;
+  --text: #e2e8f0;
+  --accent: #c4b472;
+  --accent-hover: #e5d28a;
+  --border: rgba(196, 180, 114, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top, #101626 0%, #080b12 60%, #06080e 100%);
+  color: var(--text);
+  font-family: "Exo 2", system-ui, sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: rgba(10, 13, 20, 0.9);
+  padding: 1.25rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+}
+
+.main {
+  padding: 1rem 1.25rem 2rem;
+}
+
+.docs-card {
+  background: rgba(15, 20, 25, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.docs-content {
+  padding: 1.25rem;
+  line-height: 1.68;
+}
+
+.docs-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.docs-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.docs-content th,
+.docs-content td {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.5rem;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+}
+
+.admin-sidebar {
+  border-right: 1px solid var(--border);
+  background: rgba(8, 11, 18, 0.95);
+  padding: 1rem;
+}
+
+.admin-main {
+  padding: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  background: rgba(15, 20, 25, 0.9);
+  color: var(--text);
+  font-size: 0.95rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.field textarea {
+  min-height: 260px;
+  resize: vertical;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(15, 20, 25, 0.95);
+  color: var(--text);
+  font-weight: 600;
+  padding: 0.52rem 0.85rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border-color: rgba(196, 180, 114, 0.7);
+  background: linear-gradient(120deg, rgba(196, 180, 114, 0.16), rgba(80, 68, 30, 0.3));
+}
+
+.btn-danger {
+  border-color: rgba(248, 113, 113, 0.6);
+  background: rgba(127, 29, 29, 0.3);
+}
+
+.search-results mark {
+  background: rgba(196, 180, 114, 0.35);
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+}

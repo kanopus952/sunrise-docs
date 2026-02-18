@@ -1,1 +1,17 @@
 /node_modules
+/.next
+/out
+/dist
+/.turbo
+/.vercel
+/.idea
+/.vscode
+
+.env
+.env.*
+!.env.example
+
+/prisma/dev.db
+/prisma/dev.db-journal
+
+sample-start-here.html
